@@ -10,4 +10,8 @@ Use requires authorization from MAGIC NET d.o.o. under the [license](LICENSE.txt
 
 Download the [latest production release](https://github.com/dorvuk/magic-dsm-player-releases/releases/latest).
 
+For Ubuntu, follow the [installation guide](INSTALLATION.md) for `.deb` and
+`.tar.gz` files, including terminal installation when Apps/App Center keeps
+loading and the Java dependency required by release `0.2.3`.
+
 Copyright © 2026 MAGIC NET d.o.o. All rights reserved.
