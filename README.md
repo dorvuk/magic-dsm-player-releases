@@ -12,6 +12,7 @@ Download the [latest production release](https://github.com/dorvuk/magic-dsm-pla
 
 For Ubuntu, follow the [installation guide](INSTALLATION.md) for `.deb` and
 `.tar.gz` files, including terminal installation when Apps/App Center keeps
-loading and the Java dependency required by release `0.2.3`.
+loading. From `0.2.5`, one managed installer covers Ubuntu 22.04–26.04 amd64
+and includes the native runtime needed for signed automatic updates.
 
 Copyright © 2026 MAGIC NET d.o.o. All rights reserved.
