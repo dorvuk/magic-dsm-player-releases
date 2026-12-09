@@ -22,11 +22,11 @@ managed features.
 ## 1. Download and verify
 
 Open [the latest release](https://github.com/dorvuk/magic-dsm-player-releases/releases/latest).
-For version `0.2.6`, download:
+For version `0.2.7`, download:
 
-- **Installer:** `dsm-player-0.2.6-ubuntu-amd64.deb`.
+- **Installer:** `dsm-player-0.2.7-ubuntu-amd64.deb`.
 - **Checksums:** `SHA256SUMS` from the same release.
-- **Optional manual bundle:** `dsm-player-linux-0.2.6-ubuntu-amd64.tar.gz`.
+- **Optional manual bundle:** `dsm-player-linux-0.2.7-ubuntu-amd64.tar.gz`.
 
 Substitute the release version when downloading a newer release. The installer
 is the same for 22.04, 24.04 and 26.04. Archives with `ubuntu22.04` or `ubuntu24.04`
@@ -59,7 +59,7 @@ Close the Apps/App Center installation window if it keeps loading, then run:
 ```bash
 cd "$HOME/Downloads"
 sudo apt update
-sudo apt install ./dsm-player-0.2.6-ubuntu-amd64.deb
+sudo apt install ./dsm-player-0.2.7-ubuntu-amd64.deb
 ```
 
 Use your exact downloaded filename and keep `./` before it. Enter your Ubuntu
@@ -89,10 +89,14 @@ Ubuntu's Users settings and test a reboot.
 ### Automatic updates
 
 Keep using `dsm-player` or its application-menu/autostart entry. It checks signed
-releases roughly every six hours and installs eligible updates during the default
-**03:00–03:59 local-time window**, with a brief player restart. Pairing and cached
-content are preserved; a failed startup rolls back. The device must be running
-for this background process to operate.
+releases roughly every six hours. New Ubuntu installations apply each verified
+update immediately by default, with a brief player restart. Pairing and cached
+content are preserved, and a failed startup rolls back. The device must be
+running for this background process to operate.
+
+On an existing kiosk, `install_hour` in `/etc/dsm-player/update.json` controls
+installation. Use `-1` for immediate installation or `0`–`23` for a local
+maintenance hour. Restart the launcher after changing this setting.
 
 Existing managed 22.04 and 24.04 installations retain compatible signed update
 feeds. Switching Linux users or clearing application data changes the device
@@ -102,13 +106,13 @@ The updater does not perform an Ubuntu OS upgrade.
 
 ## 3. Run the `.tar.gz` manually
 
-Choose `dsm-player-linux-0.2.6-ubuntu-amd64.tar.gz` and verify its checksum first.
+Choose `dsm-player-linux-0.2.7-ubuntu-amd64.tar.gz` and verify its checksum first.
 It contains `player`, `player.bin`, `lib/`, `data/`, `runtime.json` and
 `version.json`. Keep these together. Apps/App Center cannot install this archive.
 
 ```bash
 cd "$HOME/Downloads"
-PLAYER_ARCHIVE='dsm-player-linux-0.2.6-ubuntu-amd64.tar.gz'
+PLAYER_ARCHIVE='dsm-player-linux-0.2.7-ubuntu-amd64.tar.gz'
 PLAYER_INSTALL_DIR="$HOME/Applications/${PLAYER_ARCHIVE%.tar.gz}"
 mkdir -p "$PLAYER_INSTALL_DIR"
 tar -xzf "$PLAYER_ARCHIVE" -C "$PLAYER_INSTALL_DIR"
