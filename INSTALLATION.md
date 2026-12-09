@@ -22,11 +22,11 @@ managed features.
 ## 1. Download and verify
 
 Open [the latest release](https://github.com/dorvuk/magic-dsm-player-releases/releases/latest).
-For version `0.2.5`, download:
+For version `0.2.6`, download:
 
-- **Installer:** `dsm-player-0.2.5-ubuntu-amd64.deb`.
+- **Installer:** `dsm-player-0.2.6-ubuntu-amd64.deb`.
 - **Checksums:** `SHA256SUMS` from the same release.
-- **Optional manual bundle:** `dsm-player-linux-0.2.5-ubuntu-amd64.tar.gz`.
+- **Optional manual bundle:** `dsm-player-linux-0.2.6-ubuntu-amd64.tar.gz`.
 
 Substitute the release version when downloading a newer release. The installer
 is the same for 22.04, 24.04 and 26.04. Archives with `ubuntu22.04` or `ubuntu24.04`
@@ -59,13 +59,14 @@ Close the Apps/App Center installation window if it keeps loading, then run:
 ```bash
 cd "$HOME/Downloads"
 sudo apt update
-sudo apt install ./dsm-player-0.2.5-ubuntu-amd64.deb
+sudo apt install ./dsm-player-0.2.6-ubuntu-amd64.deb
 ```
 
 Use your exact downloaded filename and keep `./` before it. Enter your Ubuntu
 password when prompted; characters are not displayed. Review the package list
-and confirm. APT installs the required host graphics/audio libraries as well as
-the player, and shows the actual error if installation fails.
+and confirm. APT installs the player, its host graphics and audio libraries, and
+the Intel and Mesa hardware video drivers from Ubuntu. Keep the standard Ubuntu
+repositories, including Universe, enabled so APT can resolve these dependencies.
 
 Verify the installation:
 
@@ -101,13 +102,13 @@ The updater does not perform an Ubuntu OS upgrade.
 
 ## 3. Run the `.tar.gz` manually
 
-Choose `dsm-player-linux-0.2.5-ubuntu-amd64.tar.gz` and verify its checksum first.
+Choose `dsm-player-linux-0.2.6-ubuntu-amd64.tar.gz` and verify its checksum first.
 It contains `player`, `player.bin`, `lib/`, `data/`, `runtime.json` and
 `version.json`. Keep these together. Apps/App Center cannot install this archive.
 
 ```bash
 cd "$HOME/Downloads"
-PLAYER_ARCHIVE='dsm-player-linux-0.2.5-ubuntu-amd64.tar.gz'
+PLAYER_ARCHIVE='dsm-player-linux-0.2.6-ubuntu-amd64.tar.gz'
 PLAYER_INSTALL_DIR="$HOME/Applications/${PLAYER_ARCHIVE%.tar.gz}"
 mkdir -p "$PLAYER_INSTALL_DIR"
 tar -xzf "$PLAYER_ARCHIVE" -C "$PLAYER_INSTALL_DIR"
